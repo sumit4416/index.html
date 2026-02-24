@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NDMSK Technology</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Outfit',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+cursor:none;
+}
+
+/* ================= CUSTOM CURSOR ================= */
+
+.cursor{
+position:fixed;
+width:20px;
+height:20px;
+border:2px solid #00d4ff;
+border-radius:50%;
+pointer-events:none;
+transform:translate(-50%,-50%);
+transition:0.1s ease-out;
+z-index:9999;
+}
+
+.cursor-glow{
+position:fixed;
+width:300px;
+height:300px;
+background:radial-gradient(circle,#00d4ff33,transparent);
+border-radius:50%;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:-1;
+}
+
+/* ================= NAV ================= */
+
+nav{
+position:fixed;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+background:rgba(5,8,22,0.6);
+backdrop-filter:blur(15px);
+z-index:1000;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00d4ff;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+min-height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:100px 8%;
+}
+
+.hero h1{
+font-size:3.5rem;
+background:linear-gradient(90deg,#00d4ff,#7c3aed,#00d4ff);
+background-size:200%;
+-webkit-background-clip:text;
+color:transparent;
+animation:gradientMove 6s linear infinite;
+}
+
+@keyframes gradientMove{
+to{background-position:200%}
+}
+
+.hero p{
+margin-top:15px;
+opacity:0.8;
+font-size:1.1rem;
+}
+
+.cta{
+margin-top:30px;
+padding:13px 40px;
+border-radius:50px;
+background:linear-gradient(90deg,#00d4ff,#7c3aed);
+border:none;
+color:white;
+font-size:0.95rem;
+cursor:pointer;
+transition:0.4s;
+}
+
+.cta:hover{
+transform:scale(1.08);
+box-shadow:0 0 40px #00d4ff;
+}
+
+/* ================= SECTIONS ================= */
+
+section{
+padding:80px 8%;   /* reduced spacing */
+}
+
+h2{
+font-size:2.2rem;
+margin-bottom:20px;
+}
+
+/* ================= GLASS CARDS ================= */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:20px;
+transition:0.4s;
+transform-style:preserve-3d;
+}
+
+.card:hover{
+transform:rotateY(10deg) rotateX(5deg) scale(1.05);
+box-shadow:0 0 40px rgba(0,212,255,0.4);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+text-align:center;
+padding:30px;
+background:black;
+color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-glow"></div>
+
+<nav>
+<h3>NDMSK Technology</h3>
+<div>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1>Engineering Secure Digital Ecosystems</h1>
+<p>Enterprise IT • Cybersecurity • Cloud • Custom Software</p>
+<button class="cta">Start Your Project</button>
+</div>
+</section>
+
+<section id="about">
+<h2>About NDMSK</h2>
+<p>
+NDMSK Technology delivers secure, scalable, and compliance-driven IT solutions
+for enterprises and institutions. We combine innovation with cybersecurity-first architecture.
+</p>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+
+<div class="grid">
+<div class="card"><h3>Web Development</h3></div>
+<div class="card"><h3>Mobile Applications</h3></div>
+<div class="card"><h3>Custom Software</h3></div>
+<div class="card"><h3>Cloud & DevOps</h3></div>
+<div class="card"><h3>Cybersecurity & SOC</h3></div>
+<div class="card"><h3>Maintenance</h3></div>
+</div>
+
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Email: info@ndmsk.com</p>
+<p>Phone: 07554556660</p>
+<p>WhatsApp: +91 9770122064</p>
+<p>Location: MP Nagar Zone 1</p>
+</section>
+
+<footer>
+© 2026 NDMSK Technology Pvt. Ltd
+</footer>
+
+<script>
+
+/* ================= CURSOR FOLLOW ================= */
+
+const cursor = document.querySelector(".cursor");
+const glow = document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove", e => {
+cursor.style.left = e.clientX + "px";
+cursor.style.top = e.clientY + "px";
+
+glow.style.left = e.clientX + "px";
+glow.style.top = e.clientY + "px";
+});
+
+/* ================= SCROLL REVEAL ================= */
+
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.style.opacity=1;
+entry.target.style.transform="translateY(0)";
+}
+});
+});
+
+document.querySelectorAll(".card").forEach(el=>{
+el.style.opacity=0;
+el.style.transform="translateY(50px)";
+el.style.transition="0.8s ease";
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
